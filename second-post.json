@@ -1,0 +1,83 @@
+import { useState } from 'react'
+import SEO from '../components/SEO'
+import contact from '../content/contact.json'
+
+export default function Contact() {
+  const [status, setStatus] = useState('idle') // idle | sending | success | error
+  const [form, setForm] = useState({})
+
+  const handleChange = e => setForm({ ...form, [e.target.name]: e.target.value })
+
+  const handleSubmit = async e => {
+    e.preventDefault()
+    setStatus('sending')
+    try {
+      const res = await fetch(`https://formspree.io/f/${contact.formspreeId}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(form)
+      })
+      setStatus(res.ok ? 'success' : 'error')
+    } catch {
+      setStatus('error')
+    }
+  }
+
+  return (
+    <>
+      <SEO title={contact.seo.title} description={contact.seo.description} path="/contact" />
+
+      <section className="page-header">
+        <div className="container">
+          <h1>{contact.title}</h1>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container container-narrow">
+          <p className="contact-sub">{contact.subtext}</p>
+
+          {status === 'success' ? (
+            <div className="form-success">
+              <span className="success-icon">✓</span>
+              <p>{contact.successMessage}</p>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="contact-form">
+              {contact.fields.map(field => (
+                <div key={field.name} className="form-group">
+                  <label htmlFor={field.name}>{field.label}</label>
+                  {field.type === 'textarea' ? (
+                    <textarea
+                      id={field.name}
+                      name={field.name}
+                      rows={5}
+                      required={field.required}
+                      onChange={handleChange}
+                    />
+                  ) : (
+                    <input
+                      id={field.name}
+                      name={field.name}
+                      type={field.type}
+                      required={field.required}
+                      onChange={handleChange}
+                    />
+                  )}
+                </div>
+              ))}
+
+              {status === 'error' && (
+                <p className="form-error">אירעה שגיאה, נסה שוב.</p>
+              )}
+
+              <button type="submit" className="btn btn-primary" disabled={status === 'sending'}>
+                {status === 'sending' ? 'שולח...' : contact.submitLabel}
+              </button>
+            </form>
+          )}
+        </div>
+      </section>
+    </>
+  )
+}

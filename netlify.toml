@@ -1,0 +1,148 @@
+# 🌐 אתר + CMS — React + Vite + Netlify
+
+אתר סטטי עם מערכת ניהול תוכן מבוססת JSON. בלי שרת, בלי בסיס נתונים — רק קבצים.
+
+---
+
+## 🚀 התחלה מהירה
+
+```bash
+npm install
+npm run dev
+```
+
+---
+
+## 📁 מבנה הפרויקט
+
+```
+src/
+├── content/              ← כאן עורכים את כל התוכן
+│   ├── site.json         ← הגדרות האתר הכלליות
+│   ├── home.json         ← תוכן דף הבית
+│   ├── about.json        ← תוכן דף אודות
+│   ├── contact.json      ← תוכן ופורמט טופס יצירת קשר
+│   └── posts/            ← כל פוסט = קובץ JSON נפרד
+│       ├── welcome-post.json
+│       └── second-post.json
+├── components/           ← רכיבי UI (Navbar, Footer, SEO...)
+├── pages/                ← דפים (Home, Blog, About, Contact...)
+├── hooks/usePosts.js     ← טוען את כל הפוסטים
+└── styles.css            ← עיצוב — ערוך משתני CSS בראש הקובץ
+```
+
+---
+
+## ✍️ איך להוסיף פוסט חדש
+
+1. צור קובץ חדש ב-`src/content/posts/`
+2. שמו אותו לפי ה-slug, לדוגמה: `my-new-post.json`
+3. מלא לפי התבנית:
+
+```json
+{
+  "slug": "my-new-post",
+  "title": "כותרת הפוסט",
+  "excerpt": "תקציר קצר שמופיע בגריד",
+  "content": "# כותרת\n\nתוכן ב-Markdown...",
+  "date": "2025-02-01",
+  "author": "שמך",
+  "category": "קטגוריה",
+  "tags": ["תגית1", "תגית2"],
+  "image": "/images/post-image.jpg",
+  "imageAlt": "תיאור תמונה",
+  "featured": true,
+  "published": true,
+  "seo": {
+    "title": "כותרת SEO | שם האתר",
+    "description": "תיאור לגוגל עד 160 תווים"
+  }
+}
+```
+
+---
+
+## ✏️ עריכת תוכן
+
+| קובץ | מה עורכים |
+|------|-----------|
+| `site.json` | שם אתר, URL, ניווט, רשתות חברתיות |
+| `home.json` | Hero, כותרות, CTA |
+| `about.json` | ביוגרפיה, תמונה, כישורים |
+| `contact.json` | שדות הטופס, FormSpree ID |
+
+---
+
+## 📬 הגדרת טופס יצירת קשר
+
+1. הירשם ב-[formspree.io](https://formspree.io)
+2. צור טופס חדש
+3. העתק את ה-ID לתוך `contact.json` → שדה `formspreeId`
+
+---
+
+## 🚢 פריסה לנטליפיי
+
+### דרך 1 — נטליפיי + גיטהאב (מומלץ)
+
+1. דחוף את הפרויקט לגיטהאב:
+```bash
+git init
+git add .
+git commit -m "initial commit"
+git remote add origin https://github.com/USERNAME/REPO.git
+git push -u origin main
+```
+
+2. היכנס ל-[netlify.com](https://netlify.com)
+3. "Add new site" → "Import from Git"
+4. בחר את הריפו
+5. Build command: `npm run build`
+6. Publish directory: `dist`
+7. Deploy!
+
+### דרך 2 — Netlify CLI
+
+```bash
+npm install -g netlify-cli
+npm run build
+netlify deploy --prod
+```
+
+---
+
+## 🎨 שינוי עיצוב
+
+ערוך את משתני ה-CSS בראש `src/styles.css`:
+
+```css
+:root {
+  --accent: #c0392b;      /* צבע הדגשה */
+  --bg: #faf9f6;          /* רקע */
+  --text: #1a1714;        /* טקסט */
+  --font-display: '...';  /* פונט כותרות */
+  --font-body: '...';     /* פונט גוף */
+}
+```
+
+---
+
+## 🔍 SEO
+
+- מטא-תגיות + Open Graph בכל דף
+- JSON-LD structured data בפוסטים ובדף אודות
+- `sitemap.xml` נוצר אוטומטית בזמן build
+- `robots.txt` מוכן
+- canonical URLs
+- עדכן `siteUrl` ב-`site.json` ו-`robots.txt` לכתובת האמיתית שלך
+
+---
+
+## 🔧 פקודות שימושיות
+
+```bash
+npm run dev        # שרת פיתוח
+npm run build      # בנייה + יצירת sitemap
+npm run preview    # תצוגה מקדימה של ה-build
+npm run sitemap    # יצירת sitemap בלבד
+```

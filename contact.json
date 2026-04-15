@@ -1,0 +1,60 @@
+import { useState } from 'react'
+import SEO from '../components/SEO'
+import PostCard from '../components/PostCard'
+import { getAllPosts, getAllCategories } from '../hooks/usePosts'
+import site from '../content/site.json'
+
+export default function Blog() {
+  const allPosts = getAllPosts()
+  const categories = getAllCategories()
+  const [activeCategory, setActiveCategory] = useState('הכל')
+
+  const filtered = activeCategory === 'הכל'
+    ? allPosts
+    : allPosts.filter(p => p.category === activeCategory)
+
+  return (
+    <>
+      <SEO
+        title={`בלוג | ${site.siteName}`}
+        description="כל הפוסטים בבלוג"
+        path="/blog"
+      />
+
+      <section className="page-header">
+        <div className="container">
+          <h1>בלוג</h1>
+          <p>מחשבות, מדריכים ועוד</p>
+        </div>
+      </section>
+
+      {categories.length > 1 && (
+        <div className="filter-bar">
+          <div className="container">
+            {['הכל', ...categories].map(cat => (
+              <button
+                key={cat}
+                className={`filter-btn${activeCategory === cat ? ' active' : ''}`}
+                onClick={() => setActiveCategory(cat)}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <section className="section">
+        <div className="container">
+          {filtered.length === 0 ? (
+            <p className="empty-state">אין פוסטים בקטגוריה זו.</p>
+          ) : (
+            <div className="posts-grid">
+              {filtered.map(post => <PostCard key={post.slug} post={post} />)}
+            </div>
+          )}
+        </div>
+      </section>
+    </>
+  )
+}

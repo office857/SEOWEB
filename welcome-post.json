@@ -1,0 +1,57 @@
+import { Link } from 'react-router-dom'
+import SEO from '../components/SEO'
+import { getAllPosts } from '../hooks/usePosts'
+import site from '../content/site.json'
+
+export default function SitemapPage() {
+  const posts = getAllPosts()
+
+  const sections = [
+    {
+      title: 'דפים ראשיים',
+      links: site.nav.map(n => ({ label: n.label, path: n.path }))
+    },
+    {
+      title: 'פוסטים בבלוג',
+      links: posts.map(p => ({
+        label: p.title,
+        path: `/blog/${p.slug}`,
+        meta: new Date(p.date).toLocaleDateString('he-IL')
+      }))
+    }
+  ]
+
+  return (
+    <>
+      <SEO
+        title={`מפת אתר | ${site.siteName}`}
+        description="כל הדפים והפוסטים באתר"
+        path="/sitemap"
+      />
+
+      <section className="page-header">
+        <div className="container">
+          <h1>מפת אתר</h1>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container container-narrow">
+          {sections.map(sec => (
+            <div key={sec.title} className="sitemap-section">
+              <h2>{sec.title}</h2>
+              <ul className="sitemap-list">
+                {sec.links.map(link => (
+                  <li key={link.path}>
+                    <Link to={link.path}>{link.label}</Link>
+                    {link.meta && <span className="sitemap-meta">{link.meta}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    </>
+  )
+}

@@ -1,0 +1,47 @@
+import { Link } from 'react-router-dom'
+import SEO from '../components/SEO'
+import PostCard from '../components/PostCard'
+import { getAllPosts, getFeaturedPosts } from '../hooks/usePosts'
+import home from '../content/home.json'
+import site from '../content/site.json'
+
+export default function Home() {
+  const featured = home.featuredSection.enabled
+    ? getFeaturedPosts(home.featuredSection.count)
+    : getAllPosts().slice(0, home.featuredSection.count)
+
+  return (
+    <>
+      <SEO title={home.seo.title} description={home.seo.description} path="/" />
+
+      {/* Hero */}
+      <section className="hero">
+        <div className="container">
+          <h1 className="hero-title">{home.hero.headline}</h1>
+          <p className="hero-sub">{home.hero.subheadline}</p>
+          <div className="hero-actions">
+            <Link to={home.hero.cta.link} className="btn btn-primary">{home.hero.cta.text}</Link>
+            {home.hero.ctaSecondary && (
+              <Link to={home.hero.ctaSecondary.link} className="btn btn-ghost">{home.hero.ctaSecondary.text}</Link>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Posts */}
+      {featured.length > 0 && (
+        <section className="section">
+          <div className="container">
+            <div className="section-header">
+              <h2>{home.featuredSection.title}</h2>
+              <Link to="/blog" className="see-all">כל הפוסטים →</Link>
+            </div>
+            <div className="posts-grid">
+              {featured.map(post => <PostCard key={post.slug} post={post} />)}
+            </div>
+          </div>
+        </section>
+      )}
+    </>
+  )
+}
